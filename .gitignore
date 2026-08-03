@@ -1,0 +1,13 @@
+# Typst output
+/dist/
+
+# Generated diagrams
+/generated/
+
+# Node.js dependencies for Mermaid CLI
+/node_modules/
+
+# Editor and OS files
+*.swp
+*.swo
+.DS_Store
