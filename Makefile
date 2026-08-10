@@ -6,48 +6,69 @@ ROOT := .
 ENTRY := main.typ
 DIST_DIR := dist
 OUTPUT := $(DIST_DIR)/book.pdf
+PRINT_OUTPUT := $(DIST_DIR)/book-print.pdf
 FORMAT_ROOT := .
 
-.PHONY: all build watch fmt fmt-check lint check clean doctor
+.PHONY: all build build-print watch watch-print fmt fmt-check lint check clean doctor
 
 all: build
 
-# PDFを生成する
+# 通常閲覧用のB5 PDFを生成する
 build:
 	mkdir -p $(DIST_DIR)
 	$(TYPST) compile \
 		--root $(ROOT) \
+		--input profile=preview \
 		$(ENTRY) \
 		$(OUTPUT)
 
-# ファイル変更を監視してPDFを自動生成する
+# 四辺3mmの塗り足しを持つ印刷用PDFを生成する
+build-print:
+	mkdir -p $(DIST_DIR)
+	$(TYPST) compile \
+		--root $(ROOT) \
+		--input profile=print \
+		$(ENTRY) \
+		$(PRINT_OUTPUT)
+
+# 通常閲覧用PDFを監視しながら生成する
 watch:
 	mkdir -p $(DIST_DIR)
 	$(TYPST) watch \
 		--root $(ROOT) \
+		--input profile=preview \
 		$(ENTRY) \
 		$(OUTPUT)
+
+# 印刷用PDFを監視しながら生成する
+watch-print:
+	mkdir -p $(DIST_DIR)
+	$(TYPST) watch \
+		--root $(ROOT) \
+		--input profile=print \
+		$(ENTRY) \
+		$(PRINT_OUTPUT)
 
 # プロジェクト内の全Typstファイルを整形する
 fmt:
 	$(TYPSTYLE) -i $(FORMAT_ROOT)
 
-# プロジェクト内の全Typstファイルが整形済みか確認する
+# 全Typstファイルが整形済みか確認する
 fmt-check:
 	$(TYPSTYLE) --check $(FORMAT_ROOT)
 
-# main.typをエントリーポイントとしてLintする
+# main.typから参照されるプロジェクト全体をLintする
 lint:
 	$(TINYMIST) lint $(ENTRY)
 
-# コミット前やCIで必要な検査をまとめて実行する
-check: fmt-check lint build
+# コミット前やCIで必要な検査を実行する
+check: fmt-check lint build build-print
 
 # 生成したPDFを削除する
 clean:
-	rm -f $(OUTPUT)
+	rm -f $(OUTPUT) $(PRINT_OUTPUT)
 
-# 必要なコマンドがインストールされているか確認する
+# 必要なコマンドの存在を確認する
 doctor:
 	@command -v $(TYPST) >/dev/null 2>&1 \
 		|| { echo "typst is not installed"; exit 1; }
