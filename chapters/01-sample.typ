@@ -1,4 +1,4 @@
-#import "../theme/components.typ": code-block
+#import "../theme/components.typ": code-block, note, tip, warning
 
 = はじめに
 
@@ -62,3 +62,19 @@ const findUser = async (id: bigint): Promise<User | null> => {
 == 数式
 
 関係 $R(A, B, C)$ において、関数従属性 $A arrow B$ が成立すると仮定する。
+
+== コールアウト
+
+#note[
+  `NULL`と空文字列は異なる値である。
+  データベース設計では両者を明確に区別する必要がある。
+]
+
+#tip[
+  SQLの性能を調査するときは、最初に実行計画を確認する。
+]
+
+#warning[
+  本番環境でマイグレーションを実行する前に、
+  データベースのバックアップを取得すること。
+]

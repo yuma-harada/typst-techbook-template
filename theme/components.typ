@@ -1,3 +1,6 @@
+#import "colors.typ": border, ink, surface, surface-strong
+#import "typography.typ": sans-font
+
 #let code-block(
   source,
   lang: none,
@@ -19,3 +22,62 @@
     )
   }
 }
+
+#let callout(
+  title,
+  body,
+  background: none,
+  frame-stroke: 0.5pt + border,
+  accent-stroke: 0.5pt + border,
+  title-weight: "bold",
+) = block(
+  width: 100%,
+  breakable: true,
+  above: 0.7em,
+  below: 0.7em,
+  fill: background,
+  stroke: (
+    top: frame-stroke,
+    right: frame-stroke,
+    bottom: frame-stroke,
+    left: accent-stroke,
+  ),
+  inset: (x: 9pt, y: 7pt),
+  radius: 3pt,
+  [
+    #text(
+      font: sans-font,
+      weight: title-weight,
+      fill: ink,
+    )[#title]
+
+    #v(0.35em)
+    #body
+  ],
+)
+
+#let note(body) = callout(
+  [注記],
+  body,
+  background: none,
+  frame-stroke: 0.5pt + border,
+  accent-stroke: 0.5pt + border,
+)
+
+#let tip(body) = callout(
+  [ヒント],
+  body,
+  background: surface,
+  frame-stroke: 0.5pt + border,
+  accent-stroke: 3pt + ink,
+  title-weight: "black",
+)
+
+#let warning(body) = callout(
+  [注意],
+  body,
+  background: surface-strong,
+  frame-stroke: 1pt + ink,
+  accent-stroke: 3pt + ink,
+  title-weight: "black",
+)
