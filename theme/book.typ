@@ -1,5 +1,6 @@
 #import "colors.typ": border, ink, ink-muted, surface, surface-strong
 #import "layout.typ": resolve-layout
+#import "typography.typ": mono-font, sans-font, serif-font
 
 #let techbook(config: (:), profile: "preview", body) = {
   let title = config.title
@@ -8,10 +9,6 @@
   let edition = config.edition
   let publication-date = config.date
   let page-layout = resolve-layout(config, profile)
-
-  let serif-font = "Noto Serif CJK JP"
-  let sans-font = "Noto Sans CJK JP"
-  let mono-font = "DejaVu Sans Mono"
   let mainmatter = state("techbook-mainmatter", false)
 
   set document(
