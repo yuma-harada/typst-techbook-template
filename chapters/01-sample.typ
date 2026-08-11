@@ -79,3 +79,38 @@ const findUser = async (id: bigint): Promise<User | null> => {
   本番環境でマイグレーションを実行する前に、
   データベースのバックアップを取得すること。
 ]
+
+
+== 複数言語のコード
+
+=== TypeScript
+
+#code-block(
+  read("../examples/typescript/find-user.ts"),
+  lang: "typescript",
+  caption: [リポジトリからユーザーを取得するTypeScriptコード],
+) <code-typescript-find-user>
+
+=== Python
+
+#code-block(
+  read("../examples/python/user.py"),
+  lang: "python",
+  caption: [ユーザーを表すPythonのデータクラス],
+) <code-python-user>
+
+=== Prisma
+
+#code-block(
+  read("../examples/prisma/schema.prisma"),
+  lang: "prisma",
+  caption: [usersとordersを表すPrismaスキーマ],
+) <code-prisma-schema>
+
+=== SQLAlchemy
+
+#code-block(
+  read("../examples/sqlalchemy/models.py"),
+  lang: "python",
+  caption: [usersとordersを表すSQLAlchemyモデル],
+) <code-sqlalchemy-models>
