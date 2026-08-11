@@ -1,4 +1,4 @@
-#import "../theme/components.typ": code-block, note, tip, warning
+#import "../theme/components.typ": code-block, diagram, note, tip, warning
 
 = はじめに
 
@@ -48,10 +48,11 @@ const findUser = async (id: bigint): Promise<User | null> => {
 
 == E-R図
 
-#figure(
+#diagram(
   image(
     "../assets/diagrams/users-orders.svg",
     width: 70%,
+    alt: "usersテーブルとordersテーブルの関係を示すE-R図",
   ),
   caption: [usersとordersの関係],
 ) <fig-users-orders>

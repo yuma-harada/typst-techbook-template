@@ -81,3 +81,20 @@
   accent-stroke: 3pt + ink,
   title-weight: "black",
 )
+
+#let diagram(
+  body,
+  caption: none,
+) = {
+  let centered-body = align(center, body)
+
+  if caption == none {
+    centered-body
+  } else {
+    figure(
+      centered-body,
+      kind: image,
+      caption: caption,
+    )
+  }
+}
