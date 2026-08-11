@@ -104,7 +104,7 @@
     stroke: 0.5pt + border,
     inset: 8pt,
     radius: 3pt,
-    it,
+    align(left, it),
   )
 
   show table: set table(
@@ -122,8 +122,9 @@
     weight: "bold",
   )
 
-  // 表のキャプションは上、画像などの図は既定どおり下に配置する。
+  // 表とコードのキャプションは上、画像などの図は既定どおり下に配置する。
   show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind: raw): set figure.caption(position: top)
 
   show figure.caption: set text(
     size: 8pt,

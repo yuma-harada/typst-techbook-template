@@ -1,3 +1,5 @@
+#import "../theme/components.typ": code-block
+
 = はじめに
 
 この章は、B5判の本文レイアウトとモノクロ印刷を確認するためのサンプルである。
@@ -19,15 +21,15 @@ const findUser = async (id: bigint): Promise<User | null> => {
 };
 ```
 
-```sql
-SELECT
-  users.id,
-  users.name,
-  COUNT(orders.id) AS order_count
-FROM users
-LEFT JOIN orders ON orders.user_id = users.id
-GROUP BY users.id, users.name;
-```
+ユーザーごとの注文数を取得するSQLを
+@code-user-order-count に示す。
+
+#code-block(
+  read("../examples/sql/user-orders.sql"),
+  lang: "sql",
+  caption: [ユーザーごとの注文数を取得するSQL],
+) <code-user-order-count>
+
 
 == 表
 
