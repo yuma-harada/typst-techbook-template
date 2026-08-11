@@ -1,10 +1,21 @@
 # typst-techbook-template
+
 Typstを使用したB5判の技術同人誌向けテンプレートです。
 
 通常閲覧用PDFと、四辺3mmの塗り足しを持つ印刷用PDFを生成できます。
 本文はモノクロ印刷を想定しています。
 
-## 必要な環境・依存関係
+## 目次
+
+- [必要な環境と依存関係](#必要な環境と依存関係)
+- [ディレクトリ構成](#ディレクトリ構成)
+- [PDFの生成](#pdfの生成)
+- [編集環境の設定](#編集環境の設定)
+- [技術コンテンツ部品](#技術コンテンツ部品)
+- [SVGの管理](#svgの管理)
+
+## 必要な環境と依存関係
+
 | 名前 | 種別 | 用途 |
 |---|---|---|
 | Typst | コンパイラ | 通常版・印刷版PDFの生成 |
@@ -24,13 +35,14 @@ TypeScript、Python、Prisma、SQLAlchemyのコードは、
 そのため、PDFを生成するだけであれば、Node.js、Python、Prisma、
 SQLAlchemyの実行環境は必要ありません。
 
-必要な主要コマンドが利用可能か確認できます。
+Typst、typstyle、Tinymistが利用可能か確認できます。
 
 ```bash
 make doctor
 ```
 
 ## ディレクトリ構成
+
 ```text
 .
 ├── main.typ                             # Typstのエントリーポイント
@@ -72,6 +84,7 @@ make doctor
 ```
 
 ### 主要ファイル
+
 | ファイル | 役割 |
 |---|---|
 | `main.typ` | 設定を読み込み、書籍テンプレートを適用する |
@@ -86,41 +99,57 @@ make doctor
 | `Makefile` | ローカルで使用するビルド・検査コマンドを統一する |
 
 ## PDFの生成
+
 コマンドはリポジトリのルートディレクトリで実行します。
 
 ### 通常閲覧用PDF
+
 塗り足しを含まないB5判のPDFを生成します。
+
 ```bash
 make build
 ```
+
 生成先は次のとおりです。
+
 ```text
 dist/book.pdf
 ```
 
 ### 印刷用PDF
+
 B5の仕上がりサイズに、四辺3mmの塗り足しを加えたPDFを生成します。
+
 ```bash
 make build-print
 ```
+
 生成先は次のとおりです。
+
 ```text
 dist/book-print.pdf
 ```
 
 ### 監視ビルド
+
 ファイルの変更を監視し、通常閲覧用PDFを自動的に再生成します。
+
 ```bash
 make watch
 ```
+
 印刷用PDFを監視しながら生成する場合は、次を実行します。
+
 ```bash
 make watch-print
 ```
+
 監視を終了するには`Ctrl+C`を押してください。
 
 ### 検査とビルド
+
 整形、Lint、SVG検査に成功した場合だけ、通常版と印刷版のPDFを生成します。
+
 ```bash
 make check
 ```
@@ -133,10 +162,13 @@ make check
 4. 通常閲覧用PDFを生成する
 5. 印刷用PDFを生成する
 
-いずれかの検査に失敗した場合、PDFは生成されません。
+いずれかの検査に失敗した場合、新しいPDFの生成には進みません。
+既に`dist/`に存在するPDFは削除されません。
 
 ### 生成物の削除
+
 生成されたPDFを削除します。
+
 ```bash
 make clean
 ```
@@ -151,11 +183,14 @@ dist/book-print.pdf
 ## 編集環境の設定
 
 ### EditorConfig
+
 このリポジトリでは、文字コード、改行コード、インデント方式などの
 編集規則を[`.editorconfig`](./.editorconfig)で管理しています。
+
 利用するエディタでEditorConfigのサポートが有効になっていることを
 確認してください。エディタが標準で対応していない場合は、
 EditorConfig対応の拡張機能を導入してください。
+
 `.editorconfig`では、主に次の項目を管理しています。
 
 - UTF-8の使用
@@ -165,13 +200,160 @@ EditorConfig対応の拡張機能を導入してください。
 - ファイル形式ごとのインデント方式
 - Makefileでのタブ使用
 
-### フォーマット
+EditorConfigは、エディタへ入力規則を伝えるための設定です。
+既存ファイルの自動整形や、規則違反の検出は行いません。
 Typstファイルの整形には`typstyle`を使用します。
+
+### フォーマット
+
+Typstファイルを整形します。
+
 ```bash
 make fmt
 ```
+
 Typstファイルが整形済みか確認する場合は、次を実行します。
+
 ```bash
 make fmt-check
 ```
-VS Codeでは、[`.vscode/settings.json`](./.vscode/settings.json)によって、Typstファイルが保存時に自動整形されるように設定しています。
+
+VS Codeでは、[`.vscode/settings.json`](./.vscode/settings.json)によって、
+Typstファイルが保存時に自動整形されるように設定しています。
+
+## 技術コンテンツ部品
+
+技術書で使用するコード、図、注記などの部品を
+[`theme/components.typ`](./theme/components.typ)で提供しています。
+
+章ファイルでは、使用する部品だけをインポートします。
+
+```typst
+#import "../theme/components.typ": (
+  code-block,
+  diagram,
+  note,
+  tip,
+  warning,
+)
+```
+
+### コードブロック
+
+掲載するコードは、原則として`examples/`以下の外部ファイルで管理します。
+
+```typst
+#code-block(
+  read("../examples/sql/user-orders.sql"),
+  lang: "sql",
+  caption: [ユーザーごとの注文数を取得するSQL],
+) <code-user-orders>
+```
+
+本文からは、ラベルを使用して参照できます。
+
+```typst
+@code-user-orders に、ユーザーごとの注文数を取得するSQLを示す。
+```
+
+`read`に指定するパスは、その記述がある章ファイルを基準に解決されます。
+
+```text
+chapters/02-sample-implementation.typ
+  ↓ ../
+examples/sql/user-orders.sql
+```
+
+掲載用コードのインデントと改行規則は、
+[`.editorconfig`](./.editorconfig)に従ってください。
+
+EditorConfigは表示時にインデントを変換しないため、
+`examples/`以下のファイルには意図したインデントを
+スペースとして保存してください。
+
+長いコード行は自動的に縮小されないため、
+掲載するコード側で適切に改行してください。
+
+### 注記
+
+通常の補足事項には`note`を使用します。
+
+```typst
+#note[
+  `NULL`と空文字列は異なる値である。
+]
+```
+
+### ヒント
+
+設計や実装上のヒントには`tip`を使用します。
+
+```typst
+#tip[
+  SQLの性能を調査するときは、最初に実行計画を確認する。
+]
+```
+
+### 注意
+
+重要な注意事項には`warning`を使用します。
+
+```typst
+#warning[
+  本番環境でスキーマを変更する前に、
+  バックアップと復旧手順を確認すること。
+]
+```
+
+コールアウトは、モノクロ印刷でも判別できるように、
+見出し、背景、枠線の太さで区別しています。
+
+### 図
+
+図は`diagram`へ`image`要素を渡して掲載します。
+
+```typst
+#diagram(
+  image(
+    "../assets/diagrams/users-orders.svg",
+    width: 70%,
+    alt: "usersとordersの関係を示すE-R図",
+  ),
+  caption: [usersとordersの関係],
+) <fig-users-orders>
+```
+
+本文からは、ラベルを使用して参照できます。
+
+```typst
+@fig-users-orders に、usersとordersの関係を示す。
+```
+
+`alt`には、図を参照できない場合でも内容を理解できる説明を指定してください。
+
+## SVGの管理
+
+draw.ioなどで作成した編集元と、Typstへ掲載するSVGは分けて管理します。
+
+```text
+diagrams/users-orders.drawio
+assets/diagrams/users-orders.svg
+```
+
+- `diagrams/`：draw.ioなどの編集可能な元データ
+- `assets/diagrams/`：Typstへ掲載するSVG
+
+Typstへ掲載するSVGには、`foreignObject`を含めないでください。
+`foreignObject`を含むSVGは、Typstで正しく描画されない場合があります。
+
+SVGだけを検査する場合は、次を実行します。
+
+```bash
+make check-svg
+```
+
+プロジェクト全体を検査する場合は、次を実行します。
+
+```bash
+make check
+```
