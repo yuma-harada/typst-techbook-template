@@ -1,3 +1,4 @@
+#import "@preview/codly:1.3.0": codly, codly-init
 #import "colors.typ": border, ink, ink-muted, surface, surface-strong
 #import "layout.typ": resolve-layout
 #import "typography.typ": mono-font, sans-font, serif-font
@@ -98,13 +99,19 @@
     radius: 2pt,
   )
 
-  show raw.where(block: true): it => block(
-    width: 100%,
+  show: codly-init.with()
+
+  codly(
+    display-icon: false,
+    display-name: true,
+    default-color: ink,
     fill: surface,
+    zebra-fill: none,
     stroke: 0.5pt + border,
-    inset: 8pt,
     radius: 3pt,
-    align(left, it),
+    lang-fill: _ => surface-strong,
+    lang-stroke: _ => 0.5pt + border,
+    smart-indent: true,
   )
 
   show table: set table(

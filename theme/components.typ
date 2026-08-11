@@ -1,3 +1,4 @@
+#import "@preview/pintorita-neo:0.1.0" as pintorita
 #import "colors.typ": border, ink, surface, surface-strong
 #import "typography.typ": sans-font
 
@@ -93,6 +94,31 @@
   } else {
     figure(
       centered-body,
+      kind: image,
+      caption: caption,
+    )
+  }
+}
+
+#let er-diagram(
+  source,
+  caption: none,
+  alt: none,
+  width: 100%,
+) = {
+  let body = pintorita.render(
+    source,
+    style: "default",
+    font: sans-font,
+    width: width,
+    alt: alt,
+  )
+
+  if caption == none {
+    align(center, body)
+  } else {
+    figure(
+      align(center, body),
       kind: image,
       caption: caption,
     )

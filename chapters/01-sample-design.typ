@@ -1,4 +1,4 @@
-#import "../theme/components.typ": diagram, note, tip, warning
+#import "../theme/components.typ": er-diagram, note, tip, warning
 
 = サンプル：データベース設計 <chap-sample-design>
 
@@ -22,13 +22,11 @@
 
 == E-R図
 
-#diagram(
-  image(
-    "../assets/diagrams/users-orders.svg",
-    width: 70%,
-    alt: "usersテーブルとordersテーブルの関係を示すE-R図",
-  ),
+#er-diagram(
+  read("../diagrams/users-orders.pintora"),
+  width: 80%,
   caption: [`users`と`orders`の関係],
+  alt: "usersテーブルとordersテーブルの関係を示すE-R図",
 ) <fig-sample-users-orders>
 
 @fig-sample-users-orders は、1人のユーザーが複数の注文を持つ関係を示している。
