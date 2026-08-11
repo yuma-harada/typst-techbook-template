@@ -9,7 +9,7 @@ OUTPUT := $(DIST_DIR)/book.pdf
 PRINT_OUTPUT := $(DIST_DIR)/book-print.pdf
 FORMAT_ROOT := .
 
-.PHONY: all build build-print watch watch-print fmt fmt-check lint check clean doctor
+.PHONY: all build build-print watch watch-print fmt fmt-check lint check check-svg clean doctor
 
 all: build
 
@@ -61,8 +61,18 @@ fmt-check:
 lint:
 	$(TINYMIST) lint $(ENTRY)
 
-# コミット前やCIで必要な検査を実行する
-check: fmt-check lint build build-print
+# foreignObjectを含むSVGがないことを確認する
+check-svg:
+	@matches=$$(grep -RIn --include='*.svg' '<foreignObject' assets 2>/dev/null || true); \
+	if [ -n "$$matches" ]; then \
+		printf '%s\n' "$$matches"; \
+		echo "error: SVG files must not contain foreignObject"; \
+		exit 1; \
+	fi
+
+# コミット前やCIで必要な検査を実行し、成功後にPDFを生成する
+check: fmt-check lint check-svg
+	$(MAKE) build build-print
 
 # 生成したPDFを削除する
 clean:
